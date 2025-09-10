@@ -1,0 +1,98 @@
+{% extends "global/base.html" %}
+{% block content %}
+
+<div class="content">
+  
+  <div class="content-box">
+    <div class="top-content">
+      <h2>Serviços em Andamento</h2>
+      <a href="{% url "servicos:create" %}">
+        <div class="btn-a">+</div>
+      </a>
+      
+    </div>
+     
+    <div class="search">
+            <form action="{% url 'servicos:search' %}" method="GET">
+                <input type="text" class="search-input" placeholder="Pesquisar" id="search" name="q" value="{{ request.GET.q.strip }}">
+
+            </form>
+    </div>
+     <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Telefone</th>
+          <th>Data</th>
+          <th>Editar</th>
+          <th>Excluir</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for servico in servicos %}
+           <tr>
+            <td><a href="{% url "servicos:servico" servico.id %}">{{ servico.id }}</a></td>
+            <td><a href="{% url "servicos:servico" servico.id %}">{{ servico.name }}</a></td>
+            <td>{{ servico.tel }}</td>
+            <td>{{ servico.date }}</td>
+            
+            <td><a href="{% url "servicos:update" servico.id %}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+              <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+              <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+              </svg></a>
+            </td>
+            <td>
+              <button type="button" class='modal-btn text-danger' data-bs-toggle="modal" data-bs-target="#meuModal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
+                <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
+                </svg>
+              </button>
+
+              <a href=''>
+              
+              
+            </a></td>
+           </tr>
+          <div class="modal fade" id="meuModal" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                
+                <!-- Cabeçalho -->
+                <div class="modal-header">
+                  <h5 class="modal-title" id="tituloModal"><b>EXCLUIR SERVIÇO<b></h5>
+                  
+                </div>
+
+                <!-- Corpo -->
+                <div class="modal-body">
+                  Tem certeza que deseja, continuar ? O serviço será excluido e as suas informações e valores deletados
+                </div>
+
+                <!-- Rodapé -->
+                <div class="modal-footer">
+                  <form action="{% url 'servicos:delete' servico.id %}" method="POST">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Excluir</button>
+                  </form>
+                  <button type="button" class="btn btn-secondary " data-bs-dismiss="modal">Fechar</button>
+                  
+                </div>
+
+              </div>
+            </div>
+          </div>
+        
+        {% endfor %}
+        
+  
+      </tbody>
+    </table>
+    
+  </div>
+  
+
+
+</div>
+{% endblock content %}

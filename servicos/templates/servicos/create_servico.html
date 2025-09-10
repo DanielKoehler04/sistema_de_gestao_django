@@ -1,0 +1,33 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+    <div class="content-box">
+        {% if update.value %}
+            <h1>Editar Serviço</h1>
+        {% else %}
+            <h1>Adicionar Serviço</h1>
+        {% endif %}
+        <div class="form-service">
+             <form action="{{form_action}}" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% for field in form  %}
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{field}}
+                
+
+
+                {% endfor %}
+                <button class="btn-add">
+                    {% if update.value %}
+                         Salvar
+                    {% else %}
+                         Adicionar
+                    {% endif %}
+
+
+                </button>
+            </form>
+        </div>
+       
+    </div>
+{% endblock content %}
