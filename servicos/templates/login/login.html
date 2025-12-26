@@ -1,0 +1,54 @@
+{% extends "global/base.html" %}
+
+{% block content %}
+<div class="content-box-login" data-aos="fade-up" data-aos-duration="1000">
+
+    <h1>Entrar</h1>
+
+    <div class="form-user">
+        <form 
+      action=" {{ form_action }}"
+      method="POST"
+        >
+        {% csrf_token %}
+
+        <div class="form-content">
+            
+            {% for field in form  %}
+            <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            
+            {{ field }}
+            {{ field.errors  }}
+
+                
+            
+            </div>
+            {% endfor %}
+        
+        </div>
+        
+        {% if form.non_field_errors%}
+        <div class="form-content">
+            <div class="form-group">
+            {{ form.non_field_errors  }}
+            </div>
+        </div>
+        
+        {% endif %}
+
+        <div class="form-content">
+            <div class="form-group">
+            <button class="btn" type="submit">Entrar</button>
+            </div>
+            
+        </div>
+
+    </form>
+    </div>
+    
+</div>
+    
+
+{% endblock content %}
+ 

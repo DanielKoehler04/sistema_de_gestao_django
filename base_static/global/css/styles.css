@@ -11,16 +11,21 @@ a{
     color: #082955;
     text-decoration: none;
 }
+.underline:hover{
+    text-decoration:underline;
+}
 
 .content-box {
     max-width: 1140px;
-    margin: 70px auto;
+    margin: 30px auto;
     background-color: #ffffff;
     /* cinza claro */
-    border-radius: 5px;
+    border-radius: 20px;
     padding: 30px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     text-align: center;
+    border-top: solid #212529 20px;
+   
     
 }
 .infos{
@@ -79,18 +84,32 @@ tr:nth-child(even) {
     /* azul suave */
 }
 
+.title-nav{
+    padding-left: 15px;
+}
+
 .add-serv {
-    padding-left: 1.5rem;
-    animation: ease-in-out;
+    padding-left: 10px;
+    transition:all ease-in-out 0.2s;
+    
+}
+
+
+.add-serv svg {
+     text-align: center;
+    justify-content: center;
+    align-self: center;
+    align-items: center;
 }
 
 .add-serv:hover {
     background-color: rgb(112, 111, 111);
-    transition: all 1s;
+
+    
 }
 
 .servs-li {
-    padding-left: 1.5rem;
+    padding-left: 10px;
 }
 
 h1 {
@@ -100,10 +119,7 @@ h1 {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
-.h1-serv{
-    text-align: center;
-    margin-bottom: 20px;
-}
+
 
 .search {
   display: flex;
@@ -112,6 +128,7 @@ h1 {
 }
 
 .search-input {
+    
   font-size: 18px;
   padding: 5px 15px;
   width: 100%;
@@ -139,8 +156,9 @@ h1 {
 }
 
 .form-service form input,
+.form-service form select,
 .form-service form textarea{
-    padding: 3px;
+    padding: 3px 8px;
     font-size: 14px;
     outline: none  !important;
     border: none;
@@ -150,11 +168,11 @@ h1 {
 }
 textarea {
     
-    height: 150px;
+    height: 80px;
     resize: none; /* opcional: impede o usuário de redimensionar */
 }
 .btn-add{
-    background: rgb(10, 10, 78);
+    background: #212529;
     border: none;
     color: white;
     padding: 7px;
@@ -162,48 +180,288 @@ textarea {
     margin-top: 15px;
     transition: all ease-in-out 0.2s;
     font-size: 18px;
-    box-shadow: 0 0 10px #082955;
+    box-shadow: 0 0 10px #212529;
 }
 .btn-add:hover{
     
-    background: rgb(52, 52, 175);
+    background: #424040;
 }
 
 .top-content{
     display: flex;
     text-align: center;
     margin: auto;
-    justify-content: center;
-    gap: 30px;
+    justify-content:center;
+    gap: 50px;
+    margin-bottom: 10px;
+    align-items: center;
+    
+    
 }
 
 
-.btn-a{
-    background:#082955;
-    width: 50px;
-    height: 50px;
+.btn-a,
+.btn-s{
+    background: #212529;
+   
     text-align: center;
     justify-content: center;
-    border-radius: 200px;
-    
-    transition: all ease-in 0.2s;
+    border-radius: 5px;
+    padding: 10px;
+    transition: all ease-in 0.1s;
+    font-size: 15px;
+    font-weight: 200;
     
 }
+
+
+
 .top-content a{
    
     text-decoration: none;
     font-size: 30px;
     font-weight: bold;
     color: white;
+    
+    align-self: center;
 }
 
-.btn-a:hover{
-    background: rgb(52, 52, 175);
+.btn-a:hover,
+.btn-s:hover{
+    background: #636060;
     
     
 }
 .modal-btn{
     outline: none !important;
     border: none !important;
+    
+}
+
+.btn-icon{
+    transition: all ease-in-out 0.2s;
+    padding: 5px;
+    border-radius: 3px;
+    max-width: 35px;
+    margin: auto;
+}
+.btn-icon:hover{
+    
+    background-color: #c2bebe;
+
+}
+
+.color-yellow{
+    color: rgb(109, 11, 11);
+    font-weight: 500;
+}
+
+.color-green{
+    color: rgb(6, 82, 6);
+    font-weight: 500;
+}
+
+.filter{
+    color: #212529;
+    font-size: 16px;
+    justify-content: center;
+    
+}
+
+.filter form select{
+    margin-left: 5px;
+    color: white;
+    background: #212529;
+    font-size: 14px;
+    padding: 5px;
+    max-width: 320px;
+    border-radius: 5px;
+    border:solid 1px #a39c9c ;
+    outline: none  !important;
+}
+
+.top-btns{
+    display: flex;
+    gap: 10px;
+}
+.message{
+    padding: 15px;
+    width: 600px;
+    max-width: 600px;
+    max-height: 150px;
+    margin: 30px auto;
+    
+    border-radius: 5px;
+    font-size: 16px;
+    text-align: center;
+    justify-content: center;
+    display: flex;
+    
+}
+
+.message.success{
+    background: lightgreen;
+    color: green;
+    
+}
+.top-servs{
+    display: flex;
+    margin: auto;
+    text-align: center;
+    justify-content: space-between;
+    max-width: 80%;
+    align-self: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+.top-servs a{
+    color: white;
+}
+
+.top-servs h1{
+    
+    font-size: 30px;
+}
+
+@keyframes float{
+    0%, 100%{
+        transform: translateY(5px);
+    }
+    50%{
+        transform: translateY(-2px);
+    }
+}
+
+.cards-content{
+    margin: auto;
+    max-width: 85%;
+    display: flex;
+    gap: 40px;
+    text-align: center;
+    margin-top: 20px;
+    justify-content: center;
+
+}
+
+.cards-content .card{
+    background: white;
+    width: 260px;
+    height: 130px;
+    border-radius: 15px;
+    padding: 10px;
+    
+    
+    box-shadow: 0 0 10px #a39c9c;
+    justify-content: center;
+    animation: float 3s ease-in-out infinite;
+    
+
+    
+}
+
+.card span{
+    font-size: 30px;
+    font-weight: bold;
+    text-align: start;
+}
+
+.card p{
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 0;
+    text-align: start;
+}
+.green{
+    color: rgb(6, 70, 6);
+    border-left:solid rgb(6, 70, 6) 3px ;
+}
+.yellow{
+    color: rgb(163, 163, 5);
+    border-left:solid rgb(163, 163, 5) 3px ;
+}
+
+.blue{
+    color: #082955;
+    border-left:solid #082955 3px ;
+}
+
+.serv-top{
+    display: flex;
+    gap: 10px;
+}
+
+.fat{
+    width: 80%;
+    justify-content: space-between;
+    
+}
+.ano-fat{
+    text-align: center;
+    font-size: 25px;
+    background: #525050;
+    color: white;
+}
+
+.form-user{
+    margin: auto;
+    max-width: 60%;
+}
+
+.form-content{
+    margin: auto;
+    text-align: start;
+    
+    
+    
+}
+.form-group{
+    display: flex;
+    flex-direction: column;
+    
+}
+
+.form-group .help-text,
+.form-group .help-text ~ ul {
+  margin: 0;
+  font-size: 12px;
+  list-style: none;
+  text-align: start;
+  padding-left: 0;
+}
+
+.form-group input{
+    padding: 3px 8px;
+    font-size: 14px;
+    outline: none  !important;
+    border: none;
+    box-shadow: 0 0 5px #a39c9c;
+    margin-bottom: 3px;
+    border-radius: 2px;
+}
+
+.form-user .form-content .btn{
+    background-color: #212529;
+    color: #ffffff;
+    transition: ease-in-out all  0.2s;
+    margin-top: 20px;
+}
+
+.form-user .form-content .btn:hover{
+    background-color: #636060;
+   
+}
+
+.content-box-login{
+    max-width: 600px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    /* cinza claro */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border-top: solid #212529 20px;
+   
     
 }

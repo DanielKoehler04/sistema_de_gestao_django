@@ -5,9 +5,16 @@
 </head>
 <body>
     {% include "global/partials/_nav.html" %}
+    <div class="cards">
+        {% block contentcards %}{% endblock contentcards %}
+    </div>
+    {% include "global/partials/_message.html" %}
     <main class="main-content">
         
         {% block content %} {% endblock content %}
     </main>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+   
 </body>
 </html>

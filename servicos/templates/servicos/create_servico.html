@@ -1,12 +1,15 @@
 {% extends "global/base.html" %}
 
 {% block content %}
-    <div class="content-box">
-        {% if update.value %}
-            <h1>Editar Serviço</h1>
-        {% else %}
-            <h1>Adicionar Serviço</h1>
-        {% endif %}
+    <div class="content-box" data-aos="fade-up" data-aos-duration="1000">
+        
+        <h1>
+            {% if update.value %}
+                Editar serviço
+            {% else %}
+                Adicionar serviço
+            {% endif %}
+        </h1>
         <div class="form-service">
              <form action="{{form_action}}" method="POST" enctype="multipart/form-data">
                 {% csrf_token %}

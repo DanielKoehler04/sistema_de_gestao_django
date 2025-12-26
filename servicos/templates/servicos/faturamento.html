@@ -1,0 +1,88 @@
+{% extends "global/base.html" %}
+{% block contentcards %}
+  <div class="cards-content" data-aos="fade-down" data-aos-duration="1000">
+    <div class="card yellow"><span>{{servicos_em_andamento|length}}</span><p>Serviços em andamento</div>
+    <div class="card green"><span>{{servicos_concluidos|length}}</span><p>Serviços concluidos</div>
+    <div class="card blue"><span>R${{value_day | floatformat:2}}</span><p>Faturados hoje</div>
+    <div class="card blue"><span>R${{value_month | floatformat:2}}</span><p>Faturados este mês</div>
+  </div>
+{% endblock contentcards %}
+{% block content %}
+
+<div class="content">
+  
+  <div class="content-box" data-aos="fade-up" data-aos-duration="1000">
+    
+      <h2>Faturamento
+        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-cash-stack" viewBox="0 0 16 16">
+          <path d="M1 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1zm7 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>
+          <path d="M0 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm3 0a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2V7a2 2 0 0 1-2-2z"/>
+        </svg>
+      </h2>
+      
+     <div class="top-content fat">
+      <a href="{% url "servicos:create" %}">
+          <div class="btn-a"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                            </svg>&nbsp Novo Serviço
+          </div>
+        </a>
+       <div class="top-btns">
+        
+        <a href="{% url "servicos:concluido" %}">
+          <div class="btn-s">Concluídos
+          </div>
+        </a>
+         <a href="{% url "servicos:index" %}">
+          <div class="btn-s">Em Andamento
+          </div>
+        </a>
+      </div>
+      
+      
+      
+    </div>
+    
+    {% for ano, meses in faturamentos.items  %}
+     
+     
+     
+     <table>
+      <thead>
+        <tr class="ano-fat"><th colspan="3" >{{ano}}</th></tr>
+        <tr>
+            <th >Mês</th>
+            <th>Faturamento</th>
+            <th>Serviços </th>
+           
+            
+           
+        </tr>
+      </thead>
+      <tbody>
+        {% for mes, valor in meses.items  %}
+           
+           <tr>
+            <td>{{mes}}</td>
+            <td>R${{valor|floatformat:2}}</td>
+            <td>{{servicos_concluidos|length}}</td>
+            
+           
+           </tr>
+          
+        
+        {% endfor %}
+        
+  
+        </tbody>
+      </table>
+    {% endfor %}
+   
+    
+  </div>
+  
+
+
+</div>
+{% endblock content %}

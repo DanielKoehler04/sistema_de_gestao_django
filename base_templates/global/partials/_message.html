@@ -1,0 +1,5 @@
+{% if messages %}
+    {% for message in messages %}
+        <div class="message {{ message.tags }}" data-aos="fade-in" data-aos-duration="1500">{{ message }}</div>
+    {% endfor %}
+{% endif %}
